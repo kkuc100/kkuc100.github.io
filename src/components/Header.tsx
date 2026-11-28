@@ -1,11 +1,19 @@
 import React, { useState } from 'react'
 import { AppBar, Toolbar, Typography, Box, IconButton, Drawer, List, ListItemButton, ListItemText, useTheme, useMediaQuery } from '@mui/material'
 import { Menu as MenuIcon, Close as CloseIcon } from '@mui/icons-material'
-import { Link, useLocation } from 'react-router-dom'
+import { Link, useLocation, useNavigate } from 'react-router-dom'
+
+// The site is one page; nav items scroll to its sections.
+const sections = [
+  { label: 'About', id: 'about' },
+  { label: 'Projects', id: 'projects' },
+  { label: 'Contact', id: 'contact' },
+]
 
 const Header: React.FC = () => {
   const [mobileOpen, setMobileOpen] = useState(false)
   const location = useLocation()
+  const navigate = useNavigate()
   const theme = useTheme()
   const isMobile = useMediaQuery(theme.breakpoints.down('md'))
 
@@ -13,19 +21,20 @@ const Header: React.FC = () => {
     setMobileOpen((open) => !open)
   }
 
-  const navigationItems = [
-    { label: 'Home', path: '/' },
-    { label: 'Projects', path: '/projects' },
-  ]
-
-  const isActive = (path: string) => location.pathname === path
-
-  // "Contact" isn't a page: it scrolls to the footer's contact section on the
-  // current page. In the mobile drawer, wait for the drawer to finish closing
-  // (it locks page scrolling while open) before scrolling.
-  const goToContact = (event: React.MouseEvent) => {
+  // On the home page, scroll smoothly to the section (or the top). Elsewhere
+  // (the 404 page), navigate home; App's ScrollToTop then jumps to the hash.
+  // The mobile drawer locks page scrolling while open, so close it first.
+  const goTo = (id: string | null) => (event: React.MouseEvent) => {
     event.preventDefault()
-    const scroll = () => document.getElementById('contact')?.scrollIntoView({ behavior: 'smooth' })
+    const scroll = () => {
+      if (location.pathname !== '/') {
+        navigate(id ? `/#${id}` : '/')
+      } else if (id) {
+        document.getElementById(id)?.scrollIntoView({ behavior: 'smooth' })
+      } else {
+        window.scrollTo({ top: 0, behavior: 'smooth' })
+      }
+    }
     if (mobileOpen) {
       setMobileOpen(false)
       window.setTimeout(scroll, theme.transitions.duration.leavingScreen + 50)
@@ -33,8 +42,6 @@ const Header: React.FC = () => {
       scroll()
     }
   }
-
-  const contactTextSx = { fontWeight: 500, color: 'text.primary' }
 
   const drawer = (
     <Box sx={{ textAlign: 'center' }}>
@@ -46,30 +53,20 @@ const Header: React.FC = () => {
         <CloseIcon />
       </IconButton>
       <List sx={{ pt: 6 }}>
-        {navigationItems.map((item) => (
+        {sections.map((section) => (
           <ListItemButton
-            key={item.path}
-            component={Link}
-            to={item.path}
-            onClick={handleDrawerToggle}
-            aria-current={isActive(item.path) ? 'page' : undefined}
+            key={section.id}
+            component="a"
+            href={`/#${section.id}`}
+            onClick={goTo(section.id)}
             sx={{ justifyContent: 'center', py: 1.5 }}
           >
             <ListItemText
-              primary={item.label}
-              primaryTypographyProps={{
-                sx: {
-                  textAlign: 'center',
-                  fontWeight: isActive(item.path) ? 700 : 500,
-                  color: isActive(item.path) ? 'primary.light' : 'text.primary',
-                },
-              }}
+              primary={section.label}
+              primaryTypographyProps={{ sx: { textAlign: 'center', fontWeight: 500, color: 'text.primary' } }}
             />
           </ListItemButton>
         ))}
-        <ListItemButton component="a" href="#contact" onClick={goToContact} sx={{ justifyContent: 'center', py: 1.5 }}>
-          <ListItemText primary="Contact" primaryTypographyProps={{ sx: { textAlign: 'center', ...contactTextSx } }} />
-        </ListItemButton>
       </List>
     </Box>
   )
@@ -89,7 +86,7 @@ const Header: React.FC = () => {
               minWidth: 0,
             }}
           >
-            <Link to="/" style={{ textDecoration: 'none', color: 'inherit' }}>
+            <Link to="/" onClick={goTo(null)} style={{ textDecoration: 'none', color: 'inherit' }}>
               Kevin Kuc
               <Box component="span" sx={{ display: { xs: 'none', sm: 'inline' }, color: 'primary.light' }}>
                 {' · Senior Applied Scientist'}
@@ -108,39 +105,24 @@ const Header: React.FC = () => {
               <MenuIcon />
             </IconButton>
           ) : (
-            <Box sx={{ display: 'flex', gap: 3, flexShrink: 0 }}>
-              {navigationItems.map((item) => (
+            <Box component="nav" aria-label="Sections" sx={{ display: 'flex', gap: 3, flexShrink: 0 }}>
+              {sections.map((section) => (
                 <Typography
-                  key={item.path}
-                  component={Link}
-                  to={item.path}
-                  aria-current={isActive(item.path) ? 'page' : undefined}
+                  key={section.id}
+                  component="a"
+                  href={`/#${section.id}`}
+                  onClick={goTo(section.id)}
                   sx={{
-                    color: isActive(item.path) ? 'primary.light' : 'text.primary',
+                    color: 'text.primary',
                     textDecoration: 'none',
                     fontSize: '14px',
-                    fontWeight: isActive(item.path) ? 700 : 500,
-                    '&:hover': {
-                      color: 'secondary.light',
-                    },
+                    fontWeight: 500,
+                    '&:hover': { color: 'secondary.light' },
                   }}
                 >
-                  {item.label}
+                  {section.label}
                 </Typography>
               ))}
-              <Typography
-                component="a"
-                href="#contact"
-                onClick={goToContact}
-                sx={{
-                  ...contactTextSx,
-                  textDecoration: 'none',
-                  fontSize: '14px',
-                  '&:hover': { color: 'secondary.light' },
-                }}
-              >
-                Contact
-              </Typography>
             </Box>
           )}
         </Toolbar>

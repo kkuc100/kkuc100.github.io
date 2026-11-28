@@ -81,7 +81,7 @@ const Footer: React.FC = () => {
               <Link component={RouterLink} to="/#about" color="inherit" sx={linkSx}>
                 About
               </Link>
-              <Link component={RouterLink} to="/projects" color="inherit" sx={linkSx}>
+              <Link component={RouterLink} to="/#projects" color="inherit" sx={linkSx}>
                 Projects
               </Link>
             </Box>

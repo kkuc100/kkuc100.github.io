@@ -37,29 +37,31 @@ public/                 Copied as-is into the build
   manifest.json, robots.txt, sitemap.xml
 src/
   main.tsx              Entry: router + MUI theme
-  App.tsx               Routes (Projects and the 404 page load on demand)
-  seo/pages.json        Title and description for each page
+  App.tsx               Routes: the home page, redirects for old URLs, and a lazy-loaded 404 page
+  seo/pages.json        Title and description for the home page (and any future pages)
   theme/theme.ts        Colors, typography, component overrides
-  components/           Header, Footer (also the contact section), PageHeader, AboutSection (shown on Home)
-  pages/                Home, Projects, NotFound
+  components/           Header (section links), AboutSection, ProjectsSection, Footer (the contact section), PageHeader (404 page)
+  pages/                Home (the whole site: hero, About, Projects), NotFound
   utils/usePageMeta.ts  Updates title, description, canonical, and social tags on navigation
 scripts/
-  prerender-routes.mjs  Post-build: writes projects.html, plus about.html and contact.html redirects
+  prerender-routes.mjs  Post-build: final index.html tags, plus about/projects/contact.html redirects
   make-icons.py         Regenerates favicon and app icons from the theme colors
 ```
 
 ## Routing and SEO on GitHub Pages
 
-GitHub Pages has no fallback for single-page apps. Without help, a visit to `/projects` would get `404.html` with an HTTP 404 status, and search engines would treat the page as missing.
+The site is a single page. The header links scroll to its sections: About (`#about`), Projects (`#projects`), and Contact (the footer, `#contact`).
 
-- `scripts/prerender-routes.mjs` runs after the Vite build and writes `projects.html`. GitHub Pages serves `/projects` from `projects.html` with a 200 status. Each file has its own title, description, canonical URL, and social tags from `src/seo/pages.json`.
-- `about.html` and `contact.html` redirect the old `/about` and `/contact` URLs to the About section on the home page (`/#about`) and the contact details in the footer (`/#contact`).
+- `scripts/prerender-routes.mjs` runs after the Vite build and writes the home page's title, description, canonical URL, and social tags (from `src/seo/pages.json`) into `index.html`.
+- The old `/about`, `/projects`, and `/contact` URLs still work. The script writes `about.html`, `projects.html`, and `contact.html`, which redirect to the matching section. Their canonical link points at the home page, and they are marked `noindex`.
 - Any other path hits `public/404.html`, which redirects to `/?/path`. A script in `index.html` restores the path, and the app shows its Not Found page (marked `noindex`).
+- GitHub Pages has no fallback for single-page apps. If you add a real second page, add it to `src/seo/pages.json` and the script will write `<page>.html` for it. Without that, the URL would be served through `404.html` with an HTTP 404 status.
 
 ## Common edits
 
-- **Projects:** edit the `projects` array in `src/pages/Projects.tsx`. Featured cards on the home page are in `src/pages/Home.tsx`; the About section is `src/components/AboutSection.tsx`.
-- **New page:** add a component in `src/pages/` that calls `usePageMeta('/path')`, an entry in `src/seo/pages.json`, a `<Route>` in `src/App.tsx`, links in `Header.tsx` and `Footer.tsx`, and a URL in `public/sitemap.xml`.
+- **Content:** projects are the `projects` array in `src/components/ProjectsSection.tsx`. The bio, facts, and history are in `src/components/AboutSection.tsx`. The hero heading and intro are in `src/pages/Home.tsx`. Contact details are `contactLinks` in `src/components/Footer.tsx`.
+- **New section:** add a component with an `id` and `scrollMarginTop: '64px'` (so the fixed header doesn't cover it), render it in `Home.tsx`, and add it to `sections` in `Header.tsx`.
+- **New page:** add a component in `src/pages/` that calls `usePageMeta('/path')`, an entry in `src/seo/pages.json`, a `<Route>` in `src/App.tsx`, and a URL in `public/sitemap.xml`.
 - **Colors:** edit the constants at the top of `src/theme/theme.ts`, then run `python3 scripts/make-icons.py` (needs Pillow) so the favicon and app icons match. Also update `theme-color` in `index.html`, the colors in `public/manifest.json` and `public/404.html`, and the body colors in `src/index.css`.
 - **Images:** put files in `public/img/` and reference them as `/img/name.jpg`. Everything in `public/` ships with the site, so delete images you stop using.
 
