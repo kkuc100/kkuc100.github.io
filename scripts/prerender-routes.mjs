@@ -1,9 +1,10 @@
-// Runs after `vite build`. GitHub Pages has no SPA fallback: a request for
-// /projects would get public/404.html with an HTTP 404 status, so search
-// engines would treat the page as missing. This script writes dist/projects.html,
-// etc. (GitHub Pages serves /projects from projects.html with
-// a 200), each with its own title, description, canonical URL, and social tags.
-// It also writes redirect pages for /about and /contact (now home-page sections).
+// Runs after `vite build`. Writes the final index.html with the home page's
+// title, description, canonical URL, and social tags from src/seo/pages.json.
+// If more pages are added there, it also writes dist/<page>.html for each, since
+// GitHub Pages has no SPA fallback and would otherwise serve them through
+// public/404.html with an HTTP 404 status.
+// It also writes redirect pages for /about, /projects, and /contact, which are
+// now sections of the single home page.
 import { readFile, writeFile } from 'node:fs/promises'
 
 const dist = new URL('../dist/', import.meta.url)
@@ -49,6 +50,7 @@ for (const [path, meta] of Object.entries(seo.pages)) {
 const redirects = {
   about: { title: 'About · Kevin Kuc', target: '/#about' },
   contact: { title: 'Contact · Kevin Kuc', target: '/#contact' },
+  projects: { title: 'Projects · Kevin Kuc', target: '/#projects' },
 }
 for (const [name, { title, target }] of Object.entries(redirects)) {
   await writeFile(

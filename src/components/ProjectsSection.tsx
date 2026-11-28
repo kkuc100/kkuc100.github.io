@@ -1,8 +1,6 @@
 import React from 'react'
 import { Container, Typography, Box, Grid, Card, CardContent, CardActions, Button, Chip, Stack } from '@mui/material'
 import { alpha, useTheme } from '@mui/material/styles'
-import PageHeader from '../components/PageHeader'
-import { usePageMeta } from '../utils/usePageMeta'
 
 type Project = {
   title: string
@@ -54,16 +52,24 @@ const projects: Project[] = [
   }
 ]
 
-const Projects: React.FC = () => {
+// The projects section of the home page. /projects redirects to /#projects.
+const ProjectsSection: React.FC = () => {
   const theme = useTheme()
-  usePageMeta('/projects')
 
   return (
-    <Container maxWidth="lg" sx={{ py: 4, marginTop: '80px' }}>
-      <PageHeader
-        title="Projects"
-        subtitle="Selected work in ML, NLP, and full-stack AI. Public repos are linked; client work is private."
-      />
+    <Container
+      component="section"
+      id="projects"
+      aria-labelledby="projects-heading"
+      maxWidth="lg"
+      sx={{ py: 8, scrollMarginTop: '64px' }}
+    >
+      <Typography id="projects-heading" variant="h4" component="h2" sx={{ mb: 1, textAlign: 'center' }}>
+        Projects
+      </Typography>
+      <Typography variant="body2" sx={{ mb: 4, textAlign: 'center', color: 'text.secondary' }}>
+        Selected work in ML, NLP, and full-stack AI. Public repos are linked; client work is private.
+      </Typography>
 
       <Grid container spacing={4}>
         {projects.map((project) => (
@@ -77,7 +83,7 @@ const Projects: React.FC = () => {
             >
               <CardContent sx={{ flexGrow: 1 }}>
                 <Box sx={{ display: 'flex', justifyContent: 'space-between', alignItems: 'flex-start', mb: 1 }}>
-                  <Typography variant="h6" component="h2" gutterBottom sx={{ mb: 0, flex: 1 }}>
+                  <Typography variant="h6" component="h3" gutterBottom sx={{ mb: 0, flex: 1 }}>
                     {project.title}
                   </Typography>
                   <Chip
@@ -154,6 +160,4 @@ const Projects: React.FC = () => {
   )
 }
 
-export default Projects
-
-
+export default ProjectsSection

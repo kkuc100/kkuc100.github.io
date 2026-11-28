@@ -5,7 +5,6 @@ import Header from './components/Header'
 import Footer from './components/Footer'
 import Home from './pages/Home'
 
-const Projects = lazy(() => import('./pages/Projects'))
 const NotFound = lazy(() => import('./pages/NotFound'))
 
 function ScrollToTop() {
@@ -33,7 +32,7 @@ function App() {
           <Routes>
             <Route path="/" element={<Home />} />
             <Route path="/about" element={<Navigate to="/#about" replace />} />
-            <Route path="/projects" element={<Projects />} />
+            <Route path="/projects" element={<Navigate to="/#projects" replace />} />
             <Route path="/contact" element={<Navigate to="/#contact" replace />} />
             <Route path="*" element={<NotFound />} />
           </Routes>

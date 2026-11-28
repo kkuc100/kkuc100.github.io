@@ -1,33 +1,14 @@
 import React from 'react'
-import { Box, Container, Typography, Grid, Card, CardActionArea, CardContent, Button, Stack } from '@mui/material'
-import { SmartToy, Gavel, Psychology } from '@mui/icons-material'
+import { Box, Container, Typography, Button, Stack } from '@mui/material'
 import { alpha, useTheme } from '@mui/material/styles'
-import { Link as RouterLink } from 'react-router-dom'
 import { usePageMeta } from '../utils/usePageMeta'
 import AboutSection from '../components/AboutSection'
+import ProjectsSection from '../components/ProjectsSection'
 
 const Home: React.FC = () => {
   const theme = useTheme()
   usePageMeta('/')
   const heroBackground = `linear-gradient(100deg, ${alpha(theme.palette.background.default, 0.92)} 0%, ${alpha(theme.palette.background.paper, 0.7)} 48%, ${alpha(theme.palette.primary.main, 0.28)} 100%), url('/img/hero-bg.webp') center center / cover no-repeat`
-
-  const featuredProjects = [
-    {
-      icon: <SmartToy />,
-      title: 'RAGMint - Decentralized AI Platform',
-      description: 'Full-stack decentralized AI platform with token-based payments on Arbitrum L2. Integrates multiple LLMs via AWS Bedrock, with React Native mobile apps, FastAPI backend, and Solidity smart contracts.',
-    },
-    {
-      icon: <Gavel />,
-      title: 'Lawyer RAG Application',
-      description: 'Retrieval-Augmented Generation system for legal document analysis. React/TypeScript frontend with Firebase auth, AWS S3 document storage, and AI chatbot with multiple instruction modes.',
-    },
-    {
-      icon: <Psychology />,
-      title: 'ClearanceAI - DISS Management',
-      description: 'AI-powered security clearance management system with intelligent recommendations, incident tracking, and multi-source CSV data integration with UUID-based linking.',
-    },
-  ]
 
   return (
     <Box sx={{ overflowX: 'hidden' }}>
@@ -99,77 +80,7 @@ const Home: React.FC = () => {
 
       <AboutSection />
 
-      {/* Featured Projects Section */}
-      <Container maxWidth="lg" sx={{ py: 8 }}>
-        <Typography variant="h4" component="h2" sx={{ mb: 3, textAlign: 'center' }}>
-          Featured Projects
-        </Typography>
-        <Grid container spacing={4}>
-          {featuredProjects.map((project) => (
-            <Grid item xs={12} sm={6} md={4} key={project.title}>
-              <Card
-                sx={{
-                  height: '100%',
-                  display: 'flex',
-                  flexDirection: 'column',
-                  textAlign: 'center',
-                  transition: 'transform 0.3s ease-in-out, box-shadow 0.3s ease-in-out',
-                  '&:hover': {
-                    transform: 'translateY(-5px)',
-                    boxShadow: '0 10px 30px rgba(0,0,0,0.35)',
-                  },
-                  '@media (prefers-reduced-motion: reduce)': {
-                    transition: 'none',
-                    '&:hover': { transform: 'none' },
-                  },
-                }}
-              >
-                <CardActionArea
-                  component={RouterLink}
-                  to="/projects"
-                  sx={{ flexGrow: 1, display: 'flex', flexDirection: 'column', alignItems: 'stretch' }}
-                >
-                  <CardContent sx={{ flexGrow: 1 }}>
-                    <Box
-                      sx={{
-                        width: 72,
-                        height: 72,
-                        borderRadius: '50%',
-                        display: 'flex',
-                        alignItems: 'center',
-                        justifyContent: 'center',
-                        mx: 'auto',
-                        mb: 2,
-                        backgroundColor: alpha(theme.palette.primary.main, 0.16),
-                      }}
-                    >
-                      <Box sx={{ color: theme.palette.primary.light, display: 'flex', '& svg': { fontSize: 36 } }}>
-                        {project.icon}
-                      </Box>
-                    </Box>
-                    <Typography variant="h6" component="h3" gutterBottom>
-                      {project.title}
-                    </Typography>
-                    <Typography variant="body2" color="text.secondary">
-                      {project.description}
-                    </Typography>
-                  </CardContent>
-                </CardActionArea>
-              </Card>
-            </Grid>
-          ))}
-        </Grid>
-        <Stack direction="row" justifyContent="center" sx={{ mt: 4 }}>
-          <Button
-            variant="outlined"
-            color="primary"
-            component={RouterLink}
-            to="/projects"
-          >
-            View all projects
-          </Button>
-        </Stack>
-      </Container>
+      <ProjectsSection />
     </Box>
   )
 }
