@@ -1,7 +1,6 @@
 import { Suspense, lazy, useEffect } from 'react'
 import { Routes, Route, Navigate, useLocation } from 'react-router-dom'
 import { Box } from '@mui/material'
-import Header from './components/Header'
 import Footer from './components/Footer'
 import Home from './pages/Home'
 
@@ -26,7 +25,6 @@ function App() {
   return (
     <Box sx={{ display: 'flex', flexDirection: 'column', minHeight: '100vh' }}>
       <ScrollToTop />
-      <Header />
       <Box component="main" sx={{ flexGrow: 1 }}>
         <Suspense fallback={<Box sx={{ minHeight: '100vh' }} />}>
           <Routes>

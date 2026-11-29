@@ -8,7 +8,7 @@ const NotFound: React.FC = () => {
   usePageMeta(null)
 
   return (
-    <Container maxWidth="lg" sx={{ py: 4, marginTop: '80px' }}>
+    <Container maxWidth="lg" sx={{ py: 6 }}>
       <PageHeader title="Page not found" />
       <Typography variant="body1" sx={{ color: 'text.secondary', mb: 3 }}>
         The page you're looking for doesn't exist or has moved.
@@ -17,7 +17,7 @@ const NotFound: React.FC = () => {
         <Button variant="contained" component={RouterLink} to="/">
           Go home
         </Button>
-        <Button variant="outlined" component={RouterLink} to="/projects">
+        <Button variant="outlined" component={RouterLink} to="/#projects">
           View projects
         </Button>
       </Stack>

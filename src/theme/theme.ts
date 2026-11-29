@@ -75,16 +75,6 @@ const theme = createTheme({
         },
       },
     },
-    MuiAppBar: {
-      styleOverrides: {
-        root: {
-          backgroundColor: alpha(ink, 0.9),
-          backgroundImage: 'none',
-          backdropFilter: 'blur(14px)',
-          boxShadow: `0 1px 0 0 ${alpha(blue, 0.4)}`,
-        },
-      },
-    },
     MuiButton: {
       styleOverrides: {
         root: {

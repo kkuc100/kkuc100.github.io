@@ -1,5 +1,6 @@
 import React from 'react'
 import { Box, Container, Typography, Button, Stack } from '@mui/material'
+import { KeyboardArrowDown } from '@mui/icons-material'
 import { alpha, useTheme } from '@mui/material/styles'
 import { usePageMeta } from '../utils/usePageMeta'
 import AboutSection from '../components/AboutSection'
@@ -22,7 +23,7 @@ const Home: React.FC = () => {
           display: 'flex',
           alignItems: 'center',
           justifyContent: 'center',
-          paddingTop: '80px',
+          py: 10,
         }}
       >
         <Container maxWidth="lg" sx={{ position: 'relative', zIndex: 1, textAlign: 'center' }}>
@@ -30,11 +31,24 @@ const Home: React.FC = () => {
             variant="h1"
             sx={{
               color: 'text.primary',
-              mb: 4,
-              fontSize: { xs: '30px', md: '48px' },
+              mb: 1.5,
+              fontSize: { xs: '44px', md: '64px' },
+              lineHeight: 1.05,
             }}
           >
-            Senior Applied Scientist | LLMs, RAG, Computer Vision
+            Kevin Kuc
+          </Typography>
+          <Typography
+            component="p"
+            sx={{
+              color: 'primary.light',
+              mb: 4,
+              fontWeight: 600,
+              fontSize: { xs: '18px', md: '24px' },
+              letterSpacing: '-0.01em',
+            }}
+          >
+            Senior Applied Scientist · LLMs, RAG, Computer Vision
           </Typography>
           <Typography
             variant="h6"
@@ -76,6 +90,43 @@ const Home: React.FC = () => {
             </Button>
           </Stack>
         </Container>
+        <Box
+          component="a"
+          href="#about"
+          aria-label="Scroll to About"
+          onClick={(event: React.MouseEvent) => {
+            event.preventDefault()
+            document.getElementById('about')?.scrollIntoView({ behavior: 'smooth' })
+          }}
+          sx={{
+            position: 'absolute',
+            bottom: { xs: 16, md: 28 },
+            left: '50%',
+            transform: 'translateX(-50%)',
+            display: 'flex',
+            p: 0.75,
+            borderRadius: '50%',
+            border: '1px solid',
+            borderColor: alpha(theme.palette.primary.main, 0.5),
+            backgroundColor: alpha(theme.palette.background.default, 0.6),
+            backdropFilter: 'blur(6px)',
+            color: 'primary.light',
+            transition: 'background-color 0.2s, border-color 0.2s',
+            '&:hover, &:focus-visible': {
+              borderColor: 'primary.main',
+              backgroundColor: alpha(theme.palette.background.default, 0.8),
+            },
+            '& svg': { fontSize: 32 },
+            '@keyframes heroCueBob': {
+              '0%, 100%': { transform: 'translateY(0)' },
+              '50%': { transform: 'translateY(6px)' },
+            },
+            '& > svg': { animation: 'heroCueBob 2.4s ease-in-out infinite' },
+            '@media (prefers-reduced-motion: reduce)': { '& > svg': { animation: 'none' } },
+          }}
+        >
+          <KeyboardArrowDown />
+        </Box>
       </Box>
 
       <AboutSection />
