@@ -30,7 +30,7 @@ const AboutSection: React.FC = () => {
       id="about"
       aria-labelledby="about-heading"
       maxWidth="lg"
-      sx={{ pt: 8, scrollMarginTop: '64px' }}
+      sx={{ pt: 8 }}
     >
       <Grid container spacing={4} sx={{ mb: 6 }}>
         <Grid item xs={12} md={6}>

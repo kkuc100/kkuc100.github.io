@@ -1,7 +1,6 @@
 import React from 'react'
 import { Box, Container, Typography, Link, Grid } from '@mui/material'
 import { Email, GitHub, LinkedIn, LocationOn } from '@mui/icons-material'
-import { Link as RouterLink } from 'react-router-dom'
 
 const contactLinks = [
   { icon: <Email />, label: 'kkuc234@gmail.com', href: 'mailto:kkuc234@gmail.com', external: false },
@@ -22,7 +21,6 @@ const Footer: React.FC = () => {
       id="contact"
       aria-labelledby="contact-heading"
       sx={{
-        scrollMarginTop: '64px',
         backgroundColor: 'background.default',
         color: 'text.primary',
         borderTop: '1px solid',
@@ -33,7 +31,7 @@ const Footer: React.FC = () => {
     >
       <Container maxWidth="lg">
         <Grid container spacing={4}>
-          <Grid item xs={12} sm={8} md={6}>
+          <Grid item xs={12}>
             <Typography
               id="contact-heading"
               variant="h6"
@@ -70,22 +68,6 @@ const Footer: React.FC = () => {
             </Box>
           </Grid>
 
-          <Grid item xs={12} sm={4} md={3}>
-            <Typography variant="h6" component="p" sx={{ mb: 2, color: 'primary.light' }}>
-              Site
-            </Typography>
-            <Box sx={{ display: 'flex', flexDirection: 'column', gap: 1 }}>
-              <Link component={RouterLink} to="/" color="inherit" sx={linkSx}>
-                Home
-              </Link>
-              <Link component={RouterLink} to="/#about" color="inherit" sx={linkSx}>
-                About
-              </Link>
-              <Link component={RouterLink} to="/#projects" color="inherit" sx={linkSx}>
-                Projects
-              </Link>
-            </Box>
-          </Grid>
         </Grid>
 
         <Box
@@ -101,19 +83,7 @@ const Footer: React.FC = () => {
           }}
         >
           <Typography variant="body2" color="text.secondary">
-            © Copyright <Box component="strong" sx={{ color: 'text.primary' }}>Kevin Kuc</Box>. All Rights Reserved
-          </Typography>
-          <Typography variant="body2" color="text.secondary">
-            Designed by{' '}
-            <Link
-              href="https://www.linkedin.com/in/kevinkuc"
-              target="_blank"
-              rel="noopener noreferrer"
-              color="inherit"
-              sx={linkSx}
-            >
-              Kevin Kuc
-            </Link>
+            © {new Date().getFullYear()} Kevin Kuc
           </Typography>
         </Box>
       </Container>

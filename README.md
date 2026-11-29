@@ -40,7 +40,7 @@ src/
   App.tsx               Routes: the home page, redirects for old URLs, and a lazy-loaded 404 page
   seo/pages.json        Title and description for the home page (and any future pages)
   theme/theme.ts        Colors, typography, component overrides
-  components/           Header (section links), AboutSection, ProjectsSection, Footer (the contact section), PageHeader (404 page)
+  components/           AboutSection, ProjectsSection, Footer (the contact section), PageHeader (404 page)
   pages/                Home (the whole site: hero, About, Projects), NotFound
   utils/usePageMeta.ts  Updates title, description, canonical, and social tags on navigation
 scripts/
@@ -50,7 +50,7 @@ scripts/
 
 ## Routing and SEO on GitHub Pages
 
-The site is a single page. The header links scroll to its sections: About (`#about`), Projects (`#projects`), and Contact (the footer, `#contact`).
+The site is a single page with no header or nav: the hero (name, title, intro, links, and a scroll arrow), then About (`#about`), Projects (`#projects`), and the footer as the contact section (`#contact`).
 
 - `scripts/prerender-routes.mjs` runs after the Vite build and writes the home page's title, description, canonical URL, and social tags (from `src/seo/pages.json`) into `index.html`.
 - The old `/about`, `/projects`, and `/contact` URLs still work. The script writes `about.html`, `projects.html`, and `contact.html`, which redirect to the matching section. Their canonical link points at the home page, and they are marked `noindex`.
@@ -60,7 +60,7 @@ The site is a single page. The header links scroll to its sections: About (`#abo
 ## Common edits
 
 - **Content:** projects are the `projects` array in `src/components/ProjectsSection.tsx`. The bio, facts, and history are in `src/components/AboutSection.tsx`. The hero heading and intro are in `src/pages/Home.tsx`. Contact details are `contactLinks` in `src/components/Footer.tsx`.
-- **New section:** add a component with an `id` and `scrollMarginTop: '64px'` (so the fixed header doesn't cover it), render it in `Home.tsx`, and add it to `sections` in `Header.tsx`.
+- **New section:** add a component with an `id` (so `/#id` links can reach it) and render it in `Home.tsx`.
 - **New page:** add a component in `src/pages/` that calls `usePageMeta('/path')`, an entry in `src/seo/pages.json`, a `<Route>` in `src/App.tsx`, and a URL in `public/sitemap.xml`.
 - **Colors:** edit the constants at the top of `src/theme/theme.ts`, then run `python3 scripts/make-icons.py` (needs Pillow) so the favicon and app icons match. Also update `theme-color` in `index.html`, the colors in `public/manifest.json` and `public/404.html`, and the body colors in `src/index.css`.
 - **Images:** put files in `public/img/` and reference them as `/img/name.jpg`. Everything in `public/` ships with the site, so delete images you stop using.

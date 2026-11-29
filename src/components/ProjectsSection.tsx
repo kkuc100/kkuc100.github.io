@@ -71,7 +71,7 @@ const ProjectsSection: React.FC = () => {
       id="projects"
       aria-labelledby="projects-heading"
       maxWidth="lg"
-      sx={{ py: 8, scrollMarginTop: '64px' }}
+      sx={{ py: 8 }}
     >
       <Typography id="projects-heading" variant="h4" component="h2" sx={{ mb: 1, textAlign: 'center' }}>
         Projects
